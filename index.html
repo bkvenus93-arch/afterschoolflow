@@ -3,29 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>2026 오류남교육 미니홈피 포털</title>
+<title>오류남 방맞돌 업무 흐름</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg-pattern: #dbe8f4;
-  --bg-grid: rgba(255, 255, 255, 0.55);
-  --outer-frame: #a7c5eb;
-  --skin-bg: #f3f7fc;
-  --card-bg: #ffffff;
-  --primary: #4a80d4;
-  --primary-soft: #e8f1fc;
-  --accent-pink: #ff85a2;
-  --accent-pink-soft: #fff0f4;
-  --accent-yellow: #ffd166;
-  --accent-yellow-soft: #fff9e6;
-  --accent-green: #52b788;
-  --accent-green-soft: #ebf7f1;
-  --ink: #2b3440;
-  --muted: #6c7a89;
-  --line: #d8e2ed;
-  --dashed: #b8c9dc;
   --font-title: 'Gaegu', 'Gowun Dodum', sans-serif;
   --font-body: 'Gowun Dodum', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
 
@@ -49,686 +32,89 @@ html, body {
   padding: 0;
   min-height: 100vh;
   font-family: var(--font-body);
-  color: var(--ink);
-  background-color: var(--bg-pattern);
+  color: var(--bmd-ink);
+  background-color: #f4efe6;
   background-image:
-    linear-gradient(var(--bg-grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px);
-  background-size: 20px 20px;
+    linear-gradient(rgba(138, 129, 116, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(138, 129, 116, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
-/* ================= 입장(인트로) 화면 ================= */
-#introView {
-  background: linear-gradient(180deg, #2A79D8 0%, #68B1F7 100%);
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-family: 'Jua', 'Malgun Gothic', sans-serif;
-  text-align: center;
-}
-
-#introView .intro-container {
-  max-width: 400px;
-  width: 100%;
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-#introView .avatar-container {
-  margin-top: 20px;
-  width: 140px;
-  height: 140px;
-  background-color: white;
-  border-radius: 50%;
-  border: 4px solid #1a2a6c;
-  box-shadow: 0 0 0 6px #FBE34D;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  overflow: hidden;
-  margin-bottom: 25px;
-}
-
-#introView .avatar-container span {
-  font-size: 80px;
-  user-select: none;
-}
-
-#introView .subtitle {
-  color: white;
-  font-size: 22px;
-  text-shadow:
-    -2px -2px 0 #1a2a6c,
-     2px -2px 0 #1a2a6c,
-    -2px  2px 0 #1a2a6c,
-     2px  2px 0 #1a2a6c;
-  margin-bottom: 5px;
-  letter-spacing: 1px;
-}
-
-#introView .title {
-  font-size: 50px;
-  margin: 0 0 40px 0;
-  color: #FBE34D;
-  text-shadow:
-    -3px -3px 0 #1a2a6c,
-     3px -3px 0 #1a2a6c,
-    -3px  3px 0 #1a2a6c,
-     3px  3px 0 #1a2a6c,
-     0px  5px 0 #1a2a6c;
-  line-height: 1.2;
-}
-
-#introView .title .white-text { color: white; }
-
-#introView .instruction {
-  color: white;
-  font-size: 18px;
-  margin-bottom: 15px;
-  font-family: 'Malgun Gothic', sans-serif;
-  font-weight: 700;
-}
-
-#introView .input-box {
-  width: 75%;
-  padding: 15px;
-  border-radius: 40px;
-  border: 4px solid #1a2a6c;
-  font-size: 16px;
-  text-align: center;
-  margin-bottom: 25px;
-  font-family: 'Malgun Gothic', sans-serif;
-  font-weight: bold;
-  box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
-  outline: none;
-}
-
-#introView .input-box::placeholder { color: #888; }
-
-#introView .start-btn {
-  width: 83%;
-  padding: 18px;
-  border-radius: 40px;
-  background-color: #FBE34D;
-  border: 4px solid #1a2a6c;
-  color: #1a2a6c;
-  font-size: 20px;
-  font-family: 'Malgun Gothic', sans-serif;
-  font-weight: 900;
-  cursor: pointer;
-  box-shadow: 0 5px 0 #1a2a6c;
-  margin-bottom: 20px;
-  transition: all 0.1s;
-}
-
-#introView .start-btn:active {
-  transform: translateY(5px);
-  box-shadow: 0 0 0 #1a2a6c;
-}
-
-/* 입장 화면 알림 */
-.intro-toast {
-  position: fixed;
-  bottom: 30px;
-  left: 50%;
-  transform: translateX(-50%) translateY(20px);
-  background-color: #1a2a6c;
-  color: #FBE34D;
-  padding: 12px 24px;
-  border-radius: 30px;
-  font-size: 15px;
-  font-family: 'Malgun Gothic', sans-serif;
-  font-weight: bold;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-  border: 2px solid #FBE34D;
-  opacity: 0;
-  transition: opacity 0.3s, transform 0.3s;
-  pointer-events: none;
-  z-index: 3000;
-  white-space: nowrap;
-}
-
-.intro-toast.show {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
-}
-
-/* 입장 전에는 메인 화면 숨김 */
-#mainView { display: none; }
-
-/* ================= 메인 미니홈피 ================= */
-.page-wrapper {
-  max-width: 1220px;
+.page-wrap {
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 20px 16px 40px;
+  padding: 28px 18px 48px;
 }
 
-/* 상단 미니 플레이어 & D-Day 바 */
-.mini-player-bar {
-  background: var(--card-bg);
-  border: 2px solid var(--outer-frame);
-  border-radius: 30px;
-  padding: 8px 18px;
-  margin-bottom: 14px;
+/* 상단 헤더 및 검색 바 */
+.top-header {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: 12px;
+  gap: 16px;
   flex-wrap: wrap;
-  box-shadow: 0 4px 12px rgba(74, 128, 212, 0.12);
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px dashed var(--bmd-line);
 }
 
-.player-left {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+.top-title-group h1 {
+  font-family: var(--font-title);
+  font-size: 2.1rem;
+  font-weight: 700;
+  margin: 0 0 4px;
+  color: var(--bmd-ink);
+  line-height: 1.15;
+}
+
+.top-title-group p {
+  margin: 0;
   font-size: 0.92rem;
-}
-
-.cd-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  background: var(--primary-soft);
-  border-radius: 50%;
-  font-size: 1rem;
-}
-
-.dday-widget {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: var(--accent-yellow-soft);
-  border: 1px solid #f2dca2;
-  padding: 4px 12px;
-  border-radius: 20px;
-  font-size: 0.9rem;
-  cursor: pointer;
-}
-
-.dday-badge {
-  background: var(--accent-pink);
-  color: #fff;
-  font-weight: 700;
-  padding: 2px 8px;
-  border-radius: 12px;
-  font-size: 0.82rem;
-}
-
-.currency-counter {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 0.9rem;
-  font-weight: 700;
-}
-
-.star-btn {
-  background: var(--accent-pink-soft);
-  border: 1px solid #ffc2d1;
-  color: #d6456b;
-  padding: 4px 10px;
-  border-radius: 16px;
-  cursor: pointer;
-  font-family: inherit;
-  font-weight: 700;
-  font-size: 0.85rem;
-}
-
-.star-btn:hover { background: #ffe0e8; }
-
-/* 미니홈피 메인 아우터 프레임 */
-.cyworld-outer {
-  background: var(--outer-frame);
-  border-radius: 24px;
-  padding: 16px;
-  box-shadow: 0 12px 28px rgba(43, 52, 64, 0.16);
-  position: relative;
-}
-
-.cyworld-inner-stitch {
-  border: 2px dashed rgba(255, 255, 255, 0.85);
-  border-radius: 18px;
-  padding: 14px;
-  background: var(--skin-bg);
-}
-
-.hompy-layout {
-  display: grid;
-  grid-template-columns: 280px minmax(0, 1fr) auto;
-  gap: 0;
-  align-items: stretch;
-}
-
-/* 좌측 프로필 카드 */
-.left-profile {
-  background: var(--card-bg);
-  border: 2px solid var(--line);
-  border-radius: 16px;
-  padding: 18px 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  margin-right: 12px;
-  position: relative;
-}
-
-.today-counter {
-  text-align: center;
-  font-size: 0.8rem;
-  letter-spacing: 0.05em;
-  color: var(--muted);
-  border-bottom: 1px dashed var(--dashed);
-  padding-bottom: 10px;
-}
-
-.today-counter .red {
-  color: #e63946;
-  font-weight: 700;
-}
-
-.avatar-frame {
-  background: linear-gradient(180deg, #eef5fc 0%, #ffffff 100%);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 16px 10px 12px;
-  text-align: center;
-  position: relative;
-}
-
-.avatar-display {
-  width: 96px;
-  height: 96px;
-  margin: 0 auto 8px;
-  background: #fff;
-  border-radius: 50%;
-  border: 3px solid var(--primary);
-  box-shadow: 0 4px 10px rgba(74, 128, 212, 0.18);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 3.4rem;
-  cursor: pointer;
-  user-select: none;
-}
-
-.avatar-picker {
-  display: none;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 6px;
-  margin-top: 8px;
-  padding: 8px;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-}
-
-.avatar-picker.open { display: flex; }
-
-.avatar-opt {
-  font-size: 1.4rem;
-  background: var(--skin-bg);
-  border: 1px solid transparent;
-  border-radius: 8px;
-  width: 36px;
-  height: 36px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.avatar-opt:hover {
-  border-color: var(--primary);
-  background: var(--primary-soft);
-}
-
-.teacher-name {
-  font-family: var(--font-title);
-  font-size: 1.45rem;
-  font-weight: 700;
-  margin: 4px 0 2px;
-  color: var(--ink);
-}
-
-.school-motto {
-  font-size: 0.82rem;
-  color: var(--muted);
-  margin: 0;
-}
-
-/* 오늘의 기분 / 상태 메시지 */
-.mood-box {
-  background: var(--primary-soft);
-  border: 1px solid #cce0f5;
-  border-radius: 10px;
-  padding: 10px 12px;
-}
-
-.mood-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 6px;
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--primary);
-}
-
-.mood-select {
-  border: 1px solid #b8d4f2;
-  background: #fff;
-  border-radius: 6px;
-  padding: 2px 6px;
-  font-family: inherit;
-  font-size: 0.82rem;
-  color: var(--ink);
-  cursor: pointer;
-}
-
-.status-msg-display {
-  font-size: 0.9rem;
-  line-height: 1.45;
-  color: var(--ink);
-  background: #fff;
-  padding: 8px 10px;
-  border-radius: 8px;
-  border: 1px dashed #b8d4f2;
-  cursor: pointer;
+  color: var(--bmd-muted);
   word-break: keep-all;
-}
-
-.status-msg-display:hover {
-  border-style: solid;
-  border-color: var(--primary);
-}
-
-.status-edit-wrap {
-  display: none;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.status-edit-wrap.open { display: flex; }
-
-.status-input {
-  width: 100%;
-  padding: 7px 9px;
-  border: 1px solid var(--primary);
-  border-radius: 6px;
-  font-family: inherit;
-  font-size: 0.88rem;
-}
-
-.mini-btn-row {
-  display: flex;
-  justify-content: flex-end;
-  gap: 6px;
-}
-
-.btn-xs {
-  padding: 4px 10px;
-  font-size: 0.8rem;
-  border-radius: 6px;
-  border: 1px solid var(--line);
-  background: #fff;
-  cursor: pointer;
-  font-family: inherit;
-}
-
-.btn-xs.primary {
-  background: var(--primary);
-  color: #fff;
-  border-color: var(--primary);
-}
-
-/* 오늘의 할 일 */
-.todo-section {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  border-top: 1px dashed var(--dashed);
-  padding-top: 12px;
-}
-
-.sec-label {
-  font-family: var(--font-title);
-  font-size: 1.2rem;
-  font-weight: 700;
-  margin: 0 0 8px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.todo-count {
-  font-family: var(--font-body);
-  font-size: 0.78rem;
-  background: var(--accent-green-soft);
-  color: #2d6a4f;
-  padding: 2px 8px;
-  border-radius: 10px;
-}
-
-.todo-form {
-  display: flex;
-  gap: 6px;
-  margin-bottom: 8px;
-}
-
-.todo-input {
-  flex: 1;
-  padding: 7px 10px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  font-family: inherit;
-  font-size: 0.86rem;
-  outline: none;
-}
-
-.todo-input:focus { border-color: var(--primary); }
-
-.todo-add-btn {
-  background: var(--primary);
-  color: #fff;
-  border: none;
-  border-radius: 8px;
-  padding: 0 12px;
-  font-family: inherit;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.todo-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  max-height: 220px;
-  overflow-y: auto;
-}
-
-.todo-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: var(--skin-bg);
-  padding: 6px 8px;
-  border-radius: 8px;
-  font-size: 0.86rem;
-}
-
-.todo-item input[type="checkbox"] {
-  cursor: pointer;
-  accent-color: var(--primary);
-  width: 15px;
-  height: 15px;
-}
-
-.todo-item span {
-  flex: 1;
-  word-break: break-word;
-  cursor: pointer;
-}
-
-.todo-item.done span {
-  text-decoration: line-through;
-  color: var(--muted);
-}
-
-.todo-del {
-  border: none;
-  background: none;
-  color: var(--muted);
-  cursor: pointer;
-  font-size: 0.9rem;
-  padding: 2px 4px;
-}
-
-.todo-del:hover { color: #e63946; }
-
-/* 우측 메인 콘텐츠 카드 */
-.right-main {
-  background: var(--card-bg);
-  border: 2px solid var(--line);
-  border-radius: 16px;
-  padding: 20px 22px;
-  display: flex;
-  flex-direction: column;
-  min-height: 620px;
-  min-width: 0;
-}
-
-.hompy-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  border-bottom: 2px solid var(--line);
-  padding-bottom: 12px;
-  margin-bottom: 16px;
-}
-
-.hompy-title-group h1 {
-  font-family: var(--font-title);
-  font-size: 1.9rem;
-  margin: 0;
-  color: var(--ink);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.header-controls {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
 }
 
 .search-box {
   position: relative;
-  width: 210px;
+  width: 280px;
+  max-width: 100%;
 }
 
 .search-box input {
   width: 100%;
-  padding: 8px 12px 8px 32px;
-  border: 1px solid var(--line);
-  border-radius: 20px;
+  padding: 10px 14px 10px 36px;
+  border: 1.5px solid var(--bmd-line);
+  border-radius: 24px;
   font-family: inherit;
-  font-size: 0.88rem;
-  background: var(--skin-bg);
+  font-size: 0.92rem;
+  background: var(--bmd-paper);
+  color: var(--bmd-ink);
   outline: none;
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
 }
 
 .search-box input:focus {
-  border-color: var(--primary);
+  border-color: var(--bmd-ink);
   background: #fff;
+  box-shadow: 0 2px 8px rgba(43, 39, 35, 0.08);
 }
 
 .search-box .s-ico {
   position: absolute;
-  left: 10px;
+  left: 12px;
   top: 50%;
   transform: translateY(-50%);
-  font-size: 0.9rem;
+  font-size: 0.95rem;
+  pointer-events: none;
 }
 
-.add-link-btn {
-  background: var(--primary);
-  color: #fff;
-  border: none;
-  border-radius: 20px;
-  padding: 8px 14px;
-  font-family: inherit;
-  font-weight: 700;
-  font-size: 0.88rem;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  box-shadow: 0 2px 6px rgba(74, 128, 212, 0.25);
-}
-
-.add-link-btn:hover { background: #396ec2; }
-
-/* 우측 책갈피 탭 */
-.bookmark-tabs {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding-top: 24px;
-  margin-left: -2px;
-  z-index: 2;
-}
-
-.b-tab {
-  border: 2px solid var(--line);
-  border-left: none;
-  background: #e9f1fa;
-  color: var(--ink);
-  font-family: var(--font-title);
-  font-size: 1.15rem;
-  font-weight: 700;
-  padding: 12px 14px;
-  border-radius: 0 12px 12px 0;
-  cursor: pointer;
-  text-align: left;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  white-space: nowrap;
-  transition: transform 0.12s, background 0.12s;
-}
-
-.b-tab:hover { background: #dce9f8; }
-
-.b-tab.active {
-  background: var(--card-bg);
-  color: var(--primary);
-  border-color: var(--primary);
-  transform: translateX(2px);
-  box-shadow: 3px 2px 8px rgba(74, 128, 212, 0.12);
-}
-
-/* 카테고리 섹션 및 링크 카드 */
-.tab-banner {
-  background: linear-gradient(90deg, var(--primary-soft) 0%, #fff 100%);
-  border-left: 4px solid var(--primary);
-  padding: 10px 14px;
+.search-banner {
+  background: var(--bmd-paper);
+  border: 1px solid #ebe3d2;
+  border-left: 4px solid var(--bmd-ink);
   border-radius: 6px;
-  margin-bottom: 18px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -736,147 +122,29 @@ html, body {
   gap: 8px;
 }
 
-.tab-banner-title {
+.search-banner-title {
   font-weight: 700;
-  font-size: 1.05rem;
-  color: var(--ink);
+  font-size: 1rem;
 }
 
-.tab-banner-desc {
-  font-size: 0.85rem;
-  color: var(--muted);
+.search-banner-desc {
+  font-size: 0.88rem;
+  color: var(--bmd-muted);
 }
 
-.category-block { margin-bottom: 24px; }
-
-.category-title {
-  font-family: var(--font-title);
-  font-size: 1.35rem;
-  font-weight: 700;
-  margin: 0 0 10px;
-  padding-bottom: 6px;
-  border-bottom: 1px dashed var(--dashed);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.cat-badge {
-  font-family: var(--font-body);
-  font-size: 0.76rem;
-  background: var(--skin-bg);
-  color: var(--muted);
-  padding: 2px 8px;
-  border-radius: 12px;
-}
-
-.cards-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
-  gap: 12px;
-}
-
-.site-card {
-  position: relative;
-  background: var(--card-bg);
-  border: 1.5px solid var(--line);
-  border-radius: 14px;
-  padding: 14px 12px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  text-decoration: none;
-  color: var(--ink);
-  transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
-}
-
-.site-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--primary);
-  box-shadow: 0 6px 14px rgba(74, 128, 212, 0.14);
-}
-
-.site-card.pastel-1 { background: #fff9fb; }
-.site-card.pastel-2 { background: #f7faff; }
-.site-card.pastel-3 { background: #fffdf5; }
-.site-card.pastel-4 { background: #f6fcf9; }
-
-.card-icon {
-  width: 56px;
-  height: 56px;
-  border-radius: 14px;
+.search-clear-btn {
+  border: 1px solid var(--bmd-line);
   background: #fff;
-  border: 1px solid var(--line);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.9rem;
-  margin-bottom: 10px;
-  overflow: hidden;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.04);
-}
-
-.card-icon img {
-  width: 38px;
-  height: 38px;
-  object-fit: contain;
-}
-
-.card-icon span { line-height: 1; }
-
-.card-title {
-  font-weight: 700;
-  font-size: 0.96rem;
-  line-height: 1.3;
-  margin-bottom: 4px;
-  word-break: keep-all;
-}
-
-.card-desc {
-  font-size: 0.78rem;
-  color: var(--muted);
-  line-height: 1.3;
-  word-break: keep-all;
-}
-
-.card-actions {
-  position: absolute;
-  top: 6px;
-  right: 6px;
-  display: flex;
-  gap: 4px;
-  opacity: 0;
-  transition: opacity 0.15s;
-}
-
-.site-card:hover .card-actions,
-.site-card:focus-within .card-actions { opacity: 1; }
-
-.card-act-btn {
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.95);
-  color: var(--ink);
-  font-size: 0.75rem;
+  color: var(--bmd-ink);
+  font-family: inherit;
+  font-size: 0.84rem;
+  padding: 4px 10px;
+  border-radius: 6px;
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
 }
 
-.card-act-btn:hover {
-  background: var(--primary);
-  color: #fff;
-  border-color: var(--primary);
-}
-
-.card-act-btn.del:hover {
-  background: #e63946;
-  border-color: #e63946;
+.search-clear-btn:hover {
+  background: var(--bmd-yellow);
 }
 
 /* ===== 방맞돌 업무 흐름 ===== */
@@ -1165,183 +433,9 @@ table.bmd-flow li + li { border-top: 1px dashed rgba(0, 0, 0, 0.1); }
 
 .bmd-res-sec h3 button:hover { text-decoration: underline; }
 
-/* 일촌평 */
-.guestbook-Section {
-  margin-top: auto;
-  padding-top: 20px;
-  border-top: 2px dashed var(--dashed);
-}
-
-.gb-form {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 12px;
-  background: var(--skin-bg);
-  padding: 10px;
-  border-radius: 12px;
-}
-
-.gb-input {
-  flex: 1;
-  padding: 8px 12px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  font-family: inherit;
-  font-size: 0.9rem;
-}
-
-.gb-submit {
-  background: var(--accent-pink);
-  color: #fff;
-  border: none;
-  border-radius: 8px;
-  padding: 0 16px;
-  font-family: inherit;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.gb-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.gb-item {
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 8px 12px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  font-size: 0.9rem;
-}
-
-.gb-meta {
-  font-size: 0.78rem;
-  color: var(--muted);
-  margin-left: 8px;
-}
-
-/* 모달 */
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(23, 36, 54, 0.45);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
-  padding: 16px;
-}
-
-.modal-backdrop.open { display: flex; }
-
-.modal-box {
-  background: #fff;
-  border: 3px solid var(--outer-frame);
-  border-radius: 18px;
-  width: 100%;
-  max-width: 420px;
-  padding: 22px;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.2);
-}
-
-.modal-title {
-  font-family: var(--font-title);
-  font-size: 1.5rem;
-  margin: 0 0 14px;
-  color: var(--primary);
-}
-
-.form-field { margin-bottom: 12px; }
-
-.form-field label {
-  display: block;
-  font-size: 0.85rem;
-  font-weight: 700;
-  margin-bottom: 4px;
-}
-
-.form-field input,
-.form-field select {
-  width: 100%;
-  padding: 9px 12px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  font-family: inherit;
-  font-size: 0.92rem;
-}
-
-.modal-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
-  margin-top: 18px;
-}
-
-.btn-modal {
-  padding: 8px 16px;
-  border-radius: 8px;
-  border: 1px solid var(--line);
-  background: #fff;
-  font-family: inherit;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.btn-modal.save {
-  background: var(--primary);
-  color: #fff;
-  border-color: var(--primary);
-}
-
-/* 토스트 */
-.toast-msg {
-  position: fixed;
-  bottom: 24px;
-  left: 50%;
-  transform: translateX(-50%) translateY(20px);
-  background: var(--ink);
-  color: #fff;
-  padding: 10px 20px;
-  border-radius: 24px;
-  font-size: 0.9rem;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.25s, transform 0.25s;
-  z-index: 2000;
-}
-
-.toast-msg.show {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
-}
-
-@media (max-width: 960px) {
-  .hompy-layout {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-  .left-profile { margin-right: 0; }
-  .bookmark-tabs {
-    flex-direction: row;
-    flex-wrap: wrap;
-    padding-top: 0;
-    margin-left: 0;
-    order: -1;
-  }
-  .b-tab {
-    border: 2px solid var(--line);
-    border-radius: 12px;
-    padding: 8px 14px;
-  }
-  .b-tab.active { transform: translateY(-2px); }
-}
-
 @media (max-width: 760px) {
+  .page-wrap { padding: 18px 12px 36px; }
+  .search-box { width: 100%; }
   .bmd-tabs {
     flex-wrap: nowrap;
     overflow-x: auto;
@@ -1381,343 +475,27 @@ table.bmd-flow li + li { border-top: 1px dashed rgba(0, 0, 0, 0.1); }
     color: var(--bmd-muted);
   }
 }
-
-@media (max-width: 600px) {
-  .cards-grid { grid-template-columns: repeat(2, 1fr); }
-  .search-box { width: 100%; }
-  #introView .title { font-size: 42px; }
-}
 </style>
 </head>
 <body>
-
-<!-- ===== 1. 입장 화면 ===== -->
-<div id="introView">
-  <div class="intro-container">
-    <div class="avatar-container">
-      <span>🐹</span>
+<div class="page-wrap">
+  <header class="top-header">
+    <div class="top-title-group">
+      <h1>🐹 오류남 방맞돌 업무 흐름</h1>
+      <p>방과후·맞춤형·돌봄 업무를 분류별로 정리했습니다. 메모 탭이나 ‹ › 버튼, 키보드 ← → 키로 넘겨 보세요.</p>
     </div>
-
-    <div class="subtitle"><strong>오류남 방맞돌</strong>과 함께하는</div>
-
-    <div class="title"><span class="white-text">업무</span> <strong>흐름도</strong></div>
-
-    <div class="instruction">입장코드를 입력해 주세요</div>
-
-    <input type="password" id="accessCode" class="input-box" placeholder="입장코드" autocomplete="off">
-
-    <button type="button" id="startBtn" class="start-btn">▶ <strong>업무 흐름도 입장하기</strong></button>
-  </div>
-</div>
-<div class="intro-toast" id="introToast"></div>
-
-<!-- ===== 2. 메인 미니홈피 (입장 후 표시) ===== -->
-<div id="mainView">
-<div class="page-wrapper">
-  <!-- 상단 미니 플레이어 & D-Day 바 -->
-  <div class="mini-player-bar">
-    <div class="player-left">
-      <span class="cd-icon">💿</span>
-      <span><strong>BGM</strong> · 오류남초 선생님의 평화로운 아침 (Lo-Fi Piano)</span>
+    <div class="search-box">
+      <span class="s-ico">🔍</span>
+      <input type="search" id="searchInput" placeholder="방맞돌 업무·링크 빠른 검색..." aria-label="방맞돌 업무 및 링크 검색">
     </div>
-    <div class="dday-widget" id="ddayWidget" title="클릭하여 D-Day 일정 변경">
-      <span class="dday-badge" id="ddayBadge">D-Day</span>
-      <span id="ddayText">학사일정 D-Day 설정하기</span>
-      <span style="font-size:0.75rem; color:var(--muted);">✏️</span>
-    </div>
-    <div class="currency-counter">
-      <span>⭐ 별풍선 <strong id="starCount">26</strong>개</span>
-      <button type="button" class="star-btn" id="cheerBtn">💖 응원하기</button>
-      <button type="button" class="btn-xs" id="resetDefaultBtn" title="초기 링크로 복원">초기화</button>
-    </div>
-  </div>
+  </header>
 
-  <div class="cyworld-outer">
-    <div class="cyworld-inner-stitch">
-      <div class="hompy-layout">
-
-        <!-- 좌측 프로필 -->
-        <aside class="left-profile">
-          <div class="today-counter">
-            TODAY <span class="red" id="todayVisit">28</span> &nbsp;|&nbsp; TOTAL <span id="totalVisit">2026</span>
-          </div>
-
-          <div class="avatar-frame">
-            <div class="avatar-display" id="avatarDisplay" title="클릭하여 캐릭터 변경">👩‍🏫</div>
-            <div style="font-size:0.75rem; color:var(--muted);">▲ 클릭해서 아바타 변경</div>
-            <div class="avatar-picker" id="avatarPicker">
-              <button type="button" class="avatar-opt" data-emo="👩‍🏫">👩‍🏫</button>
-              <button type="button" class="avatar-opt" data-emo="👨‍🏫">👨‍🏫</button>
-              <button type="button" class="avatar-opt" data-emo="🐹">🐹</button>
-              <button type="button" class="avatar-opt" data-emo="🐰">🐰</button>
-              <button type="button" class="avatar-opt" data-emo="🐻">🐻</button>
-              <button type="button" class="avatar-opt" data-emo="🦊">🦊</button>
-              <button type="button" class="avatar-opt" data-emo="🐣">🐣</button>
-              <button type="button" class="avatar-opt" data-emo="🍀">🍀</button>
-            </div>
-            <h2 class="teacher-name">오류남초 선생님</h2>
-            <p class="school-motto">더불어숲을 이루며 행복한 어깨동무학교</p>
-          </div>
-
-          <div class="mood-box">
-            <div class="mood-header">
-              <span>TODAY IS...</span>
-              <select id="moodSelect" class="mood-select" aria-label="오늘의 기분 선택">
-                <option value="☀️ 맑음">☀️ 맑음</option>
-                <option value="🔥 열정">🔥 열정</option>
-                <option value="☕ 커피수혈">☕ 커피수혈</option>
-                <option value="💖 행복">💖 행복</option>
-                <option value="🍀 평화">🍀 평화</option>
-                <option value="🏃 칼퇴기원">🏃 칼퇴기원</option>
-              </select>
-            </div>
-            <div class="status-msg-display" id="statusDisplay" title="클릭하여 상태 메시지 수정">
-              오늘도 평화로운 나이스 결재 대기 중... ✏️
-            </div>
-            <div class="status-edit-wrap" id="statusEditWrap">
-              <input type="text" id="statusInput" class="status-input" maxlength="60" placeholder="상태 메시지를 입력하세요">
-              <div class="mini-btn-row">
-                <button type="button" class="btn-xs" id="statusCancelBtn">취소</button>
-                <button type="button" class="btn-xs primary" id="statusSaveBtn">저장</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="todo-section">
-            <h3 class="sec-label">
-              <span>📝 오늘의 할 일</span>
-              <span class="todo-count" id="todoCountBadge">0/0</span>
-            </h3>
-            <form class="todo-form" id="todoForm">
-              <input type="text" id="todoInput" class="todo-input" placeholder="할 일 추가..." autocomplete="off">
-              <button type="submit" class="todo-add-btn">+</button>
-            </form>
-            <ul class="todo-list" id="todoList"></ul>
-          </div>
-        </aside>
-
-        <!-- 우측 메인 콘텐츠 -->
-        <main class="right-main">
-          <div class="hompy-header">
-            <div class="hompy-title-group">
-              <h1><span>🏫</span><span>2026 오류남교육 종합 미니홈피</span></h1>
-            </div>
-            <div class="header-controls">
-              <div class="search-box">
-                <span class="s-ico">🔍</span>
-                <input type="search" id="searchInput" placeholder="사이트·업무 빠른 검색..." aria-label="사이트 검색">
-              </div>
-              <button type="button" class="add-link-btn" id="openAddModalBtn">
-                <span>＋</span><span>링크 추가</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="tab-banner" id="tabBanner">
-            <div>
-              <div class="tab-banner-title" id="bannerTitle">업무 포털 바로가기</div>
-              <div class="tab-banner-desc" id="bannerDesc">자주 쓰는 학교 업무 시스템과 교육청 포털을 한곳에서 여세요.</div>
-            </div>
-          </div>
-
-          <div id="mainContentArea"></div>
-
-          <section class="guestbook-Section">
-            <h3 class="sec-label"><span>💬 일촌평 &amp; 한줄 메모장</span></h3>
-            <form class="gb-form" id="gbForm">
-              <input type="text" id="gbInput" class="gb-input" placeholder="동료 선생님 응원 한마디나 기억할 메모를 남겨보세요!" autocomplete="off">
-              <button type="submit" class="gb-submit">남기기</button>
-            </form>
-            <div class="gb-list" id="gbList"></div>
-          </section>
-        </main>
-
-        <!-- 우측 책갈피 탭 -->
-        <nav class="bookmark-tabs" id="bookmarkTabs" aria-label="미니홈피 메뉴 탭">
-          <button type="button" class="b-tab active" data-tab="portal">💼 업무 포털</button>
-          <button type="button" class="b-tab" data-tab="class">🎨 수업 도구</button>
-          <button type="button" class="b-tab" data-tab="admin">📂 학급/행정</button>
-          <button type="button" class="b-tab" data-tab="bangmatdol">🐹 방맞돌 흐름도</button>
-        </nav>
-
-      </div>
-    </div>
-  </div>
+  <main id="mainContentArea"></main>
 </div>
-</div>
-
-<!-- 링크 추가/수정 모달 -->
-<div class="modal-backdrop" id="linkModal">
-  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
-    <h3 class="modal-title" id="modalHeading">✨ 바로가기 링크 추가</h3>
-    <form id="linkForm">
-      <input type="hidden" id="editLinkId">
-      <div class="form-field">
-        <label for="linkTitle">사이트 이름</label>
-        <input type="text" id="linkTitle" placeholder="예: 나이스 대국민 서비스" required>
-      </div>
-      <div class="form-field">
-        <label for="linkUrl">URL 주소</label>
-        <input type="url" id="linkUrl" placeholder="https://..." required>
-      </div>
-      <div class="form-field">
-        <label for="linkTab">탭 분류</label>
-        <select id="linkTab">
-          <option value="portal">💼 업무 포털</option>
-          <option value="class">🎨 수업 도구</option>
-          <option value="admin">📂 학급/행정 (공유문서)</option>
-        </select>
-      </div>
-      <div class="form-field">
-        <label for="linkCat">세부 카테고리명</label>
-        <input type="text" id="linkCat" placeholder="예: 필수 업무 시스템, 에듀테크 도구" required>
-      </div>
-      <div class="form-field">
-        <label for="linkEmoji">아이콘 이모지</label>
-        <input type="text" id="linkEmoji" placeholder="예: 🖥️, 📚, 📅" value="📌">
-      </div>
-      <div class="form-field">
-        <label for="linkDesc">간단 설명 (선택)</label>
-        <input type="text" id="linkDesc" placeholder="예: 교무업무 및 복무 결재">
-      </div>
-      <div class="modal-actions">
-        <button type="button" class="btn-modal" id="closeModalBtn">취소</button>
-        <button type="submit" class="btn-modal save">저장하기</button>
-      </div>
-    </form>
-  </div>
-</div>
-
-<!-- D-Day 설정 모달 -->
-<div class="modal-backdrop" id="ddayModal">
-  <div class="modal-box" role="dialog" aria-modal="true">
-    <h3 class="modal-title">📅 오늘의 D-Day 설정</h3>
-    <form id="ddayForm">
-      <div class="form-field">
-        <label for="ddayTitleInput">일정 이름</label>
-        <input type="text" id="ddayTitleInput" placeholder="예: 여름방학식, 공개수업일" required>
-      </div>
-      <div class="form-field">
-        <label for="ddayDateInput">목표 날짜</label>
-        <input type="date" id="ddayDateInput" required>
-      </div>
-      <div class="modal-actions">
-        <button type="button" class="btn-modal" id="closeDdayModalBtn">취소</button>
-        <button type="submit" class="btn-modal save">저장하기</button>
-      </div>
-    </form>
-  </div>
-</div>
-
-<div class="toast-msg" id="toastMsg"></div>
 
 <script>
 (function () {
   'use strict';
-
-  /* ================= 입장코드 설정 ================= */
-  var ACCESS_CODE = '2026';            // ← 여기를 원하는 입장코드로 바꾸세요
-  var GATE_KEY = 'oryunam_gate_ok';
-
-  var introView = document.getElementById('introView');
-  var mainView = document.getElementById('mainView');
-  var accessInput = document.getElementById('accessCode');
-  var introToast = document.getElementById('introToast');
-  var introToastTimer = null;
-
-  function isUnlocked() {
-    return mainView.style.display === 'block';
-  }
-
-  function unlock() {
-    introView.style.display = 'none';
-    mainView.style.display = 'block';
-    window.scrollTo(0, 0);
-  }
-
-  function showIntroToast(msg) {
-    introToast.textContent = msg;
-    introToast.classList.add('show');
-    clearTimeout(introToastTimer);
-    introToastTimer = setTimeout(function () {
-      introToast.classList.remove('show');
-    }, 2200);
-  }
-
-  function tryEnter() {
-    var val = accessInput.value.trim();
-    if (!val) {
-      showIntroToast('입장코드를 입력해 주세요');
-      accessInput.focus();
-      return;
-    }
-    if (val === ACCESS_CODE) {
-      try { sessionStorage.setItem(GATE_KEY, '1'); } catch (e) {}
-      unlock();
-      showToast('🐹 환영합니다! 오늘도 좋은 하루 되세요.');
-    } else {
-      showIntroToast('입장코드가 일치하지 않아요 🙅');
-      accessInput.value = '';
-      accessInput.focus();
-    }
-  }
-
-  document.getElementById('startBtn').addEventListener('click', tryEnter);
-  accessInput.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter') tryEnter();
-  });
-
-  /* 같은 탭에서 이미 입장했다면 바로 열기 */
-  try {
-    if (sessionStorage.getItem(GATE_KEY) === '1') unlock();
-  } catch (e) {}
-  if (!isUnlocked()) accessInput.focus();
-
-  /* ================= 미니홈피 ================= */
-  var STORAGE_KEY = 'oryunam_minihompy_v1';
-
-  var DEFAULT_LINKS = [
-    /* 1. 업무 포털 */
-    { id: 'p1', tab: 'portal', category: '학교업무 및 연수 관련', title: '업무포털 (나이스/K-에듀파인)', url: 'https://sen.eduptl.kr/bpm_lgn_lg00_001.do', emoji: '🖥️', desc: '서울시교육청 교육행정 업무포털' },
-    { id: 'p2', tab: 'portal', category: '학교업무 및 연수 관련', title: '학교종이', url: 'https://v4.schoolbell-e.com/ko/gate/home?return_uri=https%3A%2F%2Fschoolbell-e.com%2Fko%2Fmain', emoji: '🔔', desc: '가정통신문 및 학부모 알림 발송' },
-    { id: 'p3', tab: 'portal', category: '학교업무 및 연수 관련', title: 'T안심알리미', url: 'https://www.tschoolbell.co.kr/', emoji: '📱', desc: '학생 등하교 안심 문자 서비스' },
-    { id: 'p4', tab: 'portal', category: '학교업무 및 연수 관련', title: '학교안전공제회', url: 'https://www.schoolsafe.or.kr/school/login.do', emoji: '🛡️', desc: '학교안전사고 예방 및 보상 공제' },
-    { id: 'p5', tab: 'portal', category: '학교업무 및 연수 관련', title: '서울시교육연수원', url: 'https://www.seti.go.kr/', emoji: '🎓', desc: '서울 교원 직무연수 및 원격연수' },
-    { id: 'p6', tab: 'portal', category: '학교업무 및 연수 관련', title: '중앙교육연수원', url: 'https://www.neti.go.kr/', emoji: '🏛️', desc: '교육부 통합 교육연수 플랫폼' },
-    { id: 'p7', tab: 'portal', category: '교육청 및 법령·정보 보호', title: '서울시교육청', url: 'https://www.sen.go.kr/sen/index.do', emoji: '🏢', desc: '서울특별시교육청 공식 홈페이지' },
-    { id: 'p8', tab: 'portal', category: '교육청 및 법령·정보 보호', title: '남부교육지원청', url: 'https://nbedu.sen.go.kr/#', emoji: '🏫', desc: '서울남부교육지원청 홈페이지' },
-    { id: 'p9', tab: 'portal', category: '교육청 및 법령·정보 보호', title: '교육연구정보원', url: 'https://www.serii.re.kr/', emoji: '🔬', desc: '서울특별시교육청 교육연구정보원' },
-    { id: 'p10', tab: 'portal', category: '교육청 및 법령·정보 보호', title: '개인정보보호시스템', url: 'https://intra.privacy.go.kr/uat/uia/egovLoginUsr.do', emoji: '🔒', desc: '개인정보보호 종합지원시스템' },
-    { id: 'p11', tab: 'portal', category: '교육청 및 법령·정보 보호', title: '국가법령정보센터', url: 'https://www.law.go.kr/', emoji: '⚖️', desc: '대한민국 교육·행정 법령 검색' },
-    { id: 'p12', tab: 'portal', category: '교육청 및 법령·정보 보호', title: '생활법령정보', url: 'https://www.easylaw.go.kr/CSP/CnpClsMain.laf?csmSeq=1891&ccfNo=1&cciNo=1&cnpClsNo=1', emoji: '📖', desc: '찾기 쉬운 생활법령정보' },
-
-    /* 2. 수업 도구 */
-    { id: 'c1', tab: 'class', category: '우리 학교 및 교과서·수업 자료', title: '우리학교 홈페이지', url: 'https://oryunam.sen.es.kr/', emoji: '🏫', desc: '서울오류남초등학교 공식 홈페이지' },
-    { id: 'c2', tab: 'class', category: '우리 학교 및 교과서·수업 자료', title: '우리학교 도서검색', url: 'https://read365.edunet.net/PureScreen/SchoolSearch?schoolName=%EC%84%9C%EC%9A%B8%EC%98%A4%EB%A5%98%EB%82%A8%EC%B4%88%25EB%2593%25B1%25ED%2595%2599%25EA%25B5%2590&provCode=B10&neisCode=B100001248', emoji: '📚', desc: '독서교육종합지원시스템 도서 검색' },
-    { id: 'c3', tab: 'class', category: '우리 학교 및 교과서·수업 자료', title: '초등 아이스크림', url: 'https://www.i-scream.co.kr/user/main/MainPage.do', emoji: '🍦', desc: '초등 맞춤형 디지털 수업자료' },
-    { id: 'c4', tab: 'class', category: '우리 학교 및 교과서·수업 자료', title: '인디스쿨', url: 'https://indischool.com/', emoji: '🌱', desc: '초등교사 교육자료 공유 커뮤니티' },
-    { id: 'c5', tab: 'class', category: '우리 학교 및 교과서·수업 자료', title: '(천재교육) T셀파', url: 'https://ele.tsherpa.co.kr/', emoji: '📘', desc: '천재교육 교수·학습 지원센터' },
-    { id: 'c6', tab: 'class', category: '우리 학교 및 교과서·수업 자료', title: '(비상교육) 비바샘', url: 'https://e.vivasam.com/main', emoji: '📙', desc: '비상교육 초등 교수지원 서비스' },
-    { id: 'c7', tab: 'class', category: '우리 학교 및 교과서·수업 자료', title: '(동아출판) 두클래스', url: 'https://ele.douclass.com/', emoji: '📗', desc: '동아출판 수업지원 플랫폼' },
-    { id: 'c8', tab: 'class', category: '에듀테크 및 스마트 수업 도구', title: '캔바 (Canva)', url: 'https://www.canva.com/ko_kr/', emoji: '🎨', desc: '수업 PPT·활동지·학급 게시물 디자인' },
-    { id: 'c9', tab: 'class', category: '에듀테크 및 스마트 수업 도구', title: '패들렛 (Padlet)', url: 'https://padlet.com/', emoji: '📌', desc: '학급 실시간 협동 보드 및 과제 공유' },
-    { id: 'c10', tab: 'class', category: '에듀테크 및 스마트 수업 도구', title: '구글 클래스룸', url: 'https://classroom.google.com/', emoji: '🧑‍💻', desc: '학급 온라인 클래스 및 과제 관리' },
-    { id: 'c11', tab: 'class', category: '에듀테크 및 스마트 수업 도구', title: '엔트리 (Entry)', url: 'https://playentry.org/', emoji: '🤖', desc: '초등 SW·AI 블록코딩 교육 플랫폼' },
-
-    /* 3. 학급/행정 공유 문서 */
-    { id: 'a1', tab: 'admin', category: '오류남초 학교 공유 문서 링크', title: '오류남초 교육과정부', url: 'https://docs.google.com/spreadsheets/d/1bjYTdOrigpmU0fgC75JlCNCVxr5VC5cJHcBW-LrSXB8/edit?gid=86679447#gid=86679447', emoji: '🌳', desc: '교육과정부 통합 안내 시트' },
-    { id: 'a2', tab: 'admin', category: '오류남초 학교 공유 문서 링크', title: '부장회의록', url: 'https://docs.google.com/spreadsheets/d/1ohcdtyQm6AszNl9OMVEwmSIklivFphIo/edit?gid=591430637#gid=591430637', emoji: '📋', desc: '주간 부장회의록 공유 스프레드시트' },
-    { id: 'a3', tab: 'admin', category: '오류남초 학교 공유 문서 링크', title: '교직원 법정의무교육', url: 'https://docs.google.com/spreadsheets/d/1khj2mjXDywe1lzh2wwlUHLidcseC8ABifYtW0S8kaFg/edit?gid=537311540#gid=537311540', emoji: '✅', desc: '법정의무교육 이수 현황 점검표' },
-    { id: 'a4', tab: 'admin', category: '오류남초 학교 공유 문서 링크', title: '안전점검의 날', url: 'https://docs.google.com/spreadsheets/d/1H25y3EEstOML8Z62LAUPo9JRgSxTZE-48HqYfwzckbU/edit?gid=160105216#gid=160105216', emoji: '⛑️', desc: '매월 4일 안전점검 체크리스트' },
-    { id: 'a5', tab: 'admin', category: '오류남초 학교 공유 문서 링크', title: 'THE 숲 사용 시간표', url: 'https://docs.google.com/spreadsheets/d/1Gkxd1dkIOt3i4fB6qpyPKwP48ARyzfYH44s5WCGOB98/edit?gid=901075016#gid=901075016', emoji: '🌲', desc: 'THE 숲 공간 예약 및 시간표' },
-    { id: 'a6', tab: 'admin', category: '오류남초 학교 공유 문서 링크', title: '놀이터 사용 시간표', url: 'https://docs.google.com/spreadsheets/d/1Csnnp0WSsn5LAxjTVbFuqdMGdCOMcpwktwAlvL3KHqE/edit?gid=1474600221#gid=1474600221', emoji: '🎠', desc: '교내 놀이터 학년별 이용 시간표' },
-    { id: 'a7', tab: 'admin', category: '오류남초 학교 공유 문서 링크', title: '가정통신문 번호', url: 'https://docs.google.com/spreadsheets/d/13fdAjooxFYNzC84pGJJ0N7y13LsaDpu9Ljl-4U0fHV4/edit?pli=1&gid=1060724725#gid=1060724725', emoji: '📨', desc: '가정통신문 발송 대장 및 번호 채번' },
-    { id: 'a8', tab: 'admin', category: '오류남초 학교 공유 문서 링크', title: '교내 방송 일정', url: 'https://docs.google.com/spreadsheets/d/11fYrItdHrLr2ZiYg10HRYCBsdj4Ko9h-dRXH8APZ2r4/edit?gid=0#gid=0', emoji: '📻', desc: '아침·조회 및 특별 방송 일정 안내' },
-    { id: 'a9', tab: 'admin', category: '오류남초 학교 공유 문서 링크', title: '월간 일정', url: 'https://docs.google.com/spreadsheets/d/1Qb9B4BeQ2OUyiabnHypCdj555G2XM-c1/edit?pli=1&gid=806305526#gid=806305526', emoji: '📅', desc: '오류남초 월별 주요 학사일정' },
-    { id: 'a10', tab: 'admin', category: '방맞돌 주요 공유 문서', title: '온교무실_방맞돌', url: 'https://docs.google.com/spreadsheets/d/1_G-Xz1fND9J5U3RjwRoXEbJmF9EEEbjF7sW2bUQVtq0/edit?gid=141028377#gid=141028377', emoji: '📒', desc: '방과후·맞춤형·돌봄 통합 온교무실' },
-    { id: 'a11', tab: 'admin', category: '방맞돌 주요 공유 문서', title: '업무일정_방맞돌', url: 'https://docs.google.com/spreadsheets/d/1NyZb-hoD-M3yOovtkqDesp_DEUHA5V396MTUoB9KJPc/edit?gid=1788763132#gid=1788763132', emoji: '🗓️', desc: '방맞돌 연간·월간 업무 일정표' },
-    { id: 'a12', tab: 'admin', category: '방맞돌 주요 공유 문서', title: '방맞돌 시간표 편집', url: 'https://docs.google.com/spreadsheets/d/1vs0vCjpKbxSuvO5S5SOyDiPKL7StiL8Z0jmUWSTN1ck/edit?usp=sharing', emoji: '⏰', desc: '방과후·맞춤형 시간표 관리 시트' }
-  ];
 
   /* ===== 방맞돌 업무 흐름 데이터 ===== */
   var BMD_LINKS = [
@@ -1819,110 +597,14 @@ table.bmd-flow li + li { border-top: 1px dashed rgba(0, 0, 0, 0.1); }
 
   var BMD_TOTAL = BMD_PAGES.length - 1;
   var BMD_HEADERS = ['시기', '실장', '실무사', '업체매니저'];
-
-  var DEFAULT_STATE = {
-    avatar: '👩‍🏫',
-    mood: '☀️ 맑음',
-    statusMsg: '오늘도 평화로운 나이스 결재 대기 중... ✏️',
-    stars: 26,
-    ddayTitle: '여름방학식',
-    ddayDate: '2026-07-24',
-    todos: [
-      { id: 't1', text: '아침 독서 및 출결 확인', done: true },
-      { id: 't2', text: '부장회의록 공유 시트 확인하기', done: false },
-      { id: 't3', text: '학교종이 가정통신문 발송 요청', done: false }
-    ],
-    guestbook: [
-      { id: 'g1', text: '선생님 오늘도 화이팅하세요! 방맞돌 정리 최고예요 👍', date: '11.07' },
-      { id: 'g2', text: 'THE 숲 사용 시간표 3교시 예약 완료 메모!', date: '11.07' }
-    ],
-    links: DEFAULT_LINKS
-  };
-
-  function loadState() {
-    try {
-      var raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
-      var parsed = JSON.parse(raw);
-      return {
-        avatar: parsed.avatar || DEFAULT_STATE.avatar,
-        mood: parsed.mood || DEFAULT_STATE.mood,
-        statusMsg: parsed.statusMsg || DEFAULT_STATE.statusMsg,
-        stars: typeof parsed.stars === 'number' ? parsed.stars : DEFAULT_STATE.stars,
-        ddayTitle: parsed.ddayTitle || DEFAULT_STATE.ddayTitle,
-        ddayDate: parsed.ddayDate || DEFAULT_STATE.ddayDate,
-        todos: Array.isArray(parsed.todos) ? parsed.todos : DEFAULT_STATE.todos,
-        guestbook: Array.isArray(parsed.guestbook) ? parsed.guestbook : DEFAULT_STATE.guestbook,
-        links: Array.isArray(parsed.links) && parsed.links.length ? parsed.links : DEFAULT_STATE.links
-      };
-    } catch (e) {
-      return JSON.parse(JSON.stringify(DEFAULT_STATE));
-    }
-  }
-
-  function saveState() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch (e) {}
-  }
-
-  var state = loadState();
-
-  /* 예전에 저장된 잘못된 아이콘 보정 */
-  state.links.forEach(function (l) {
-    if (l.emoji === 'ヘルメット') l.emoji = '⛑️';
-  });
-
-  var currentTab = 'portal';
   var currentFlowIdx = 0;
 
-  var TAB_META = {
-    portal: { title: '💼 업무 포털 바로가기', desc: '나이스, 업무포털, 학교종이, 교육청 및 연수원 등 필수 행정 사이트 모음입니다.' },
-    class: { title: '🎨 수업 도구 및 우리 학교', desc: '오류남초 홈페이지, 교과서 출판사 교수학습지원센터 및 에듀테크 도구 모음입니다.' },
-    admin: { title: '📂 학급/행정 공유 문서', desc: '오류남초 교직원 공유 스프레드시트(회의록, 시간표, 일정 등) 바로가기입니다.' },
-    bangmatdol: { title: '🐹 오류남 방맞돌 업무 흐름', desc: '방과후·맞춤형·돌봄 업무를 분류별로 정리했습니다. 메모 탭이나 ‹ › 버튼, 키보드 ← → 키로 넘겨 보세요.' }
-  };
+  var searchInput = document.getElementById('searchInput');
+  var mainArea = document.getElementById('mainContentArea');
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
-
-  function showToast(msg) {
-    var el = document.getElementById('toastMsg');
-    el.textContent = msg;
-    el.classList.add('show');
-    setTimeout(function () {
-      el.classList.remove('show');
-    }, 2200);
-  }
-
-  /* 카드 아이콘: 외부 사이트는 로고, 구글 시트는 이모지 */
-  function getFavicon(url) {
-    try {
-      var host = new URL(url).hostname;
-      if (host.indexOf('docs.google.com') !== -1) return '';
-      return 'https://www.google.com/s2/favicons?domain=' + host + '&sz=128';
-    } catch (e) {
-      return '';
-    }
-  }
-
-  function buildIcon(item) {
-    var emoji = item.emoji || '📌';
-    var src = getFavicon(item.url);
-    if (!src) return '<span>' + esc(emoji) + '</span>';
-    return '<img src="' + esc(src) + '" alt="' + esc(item.title) + '" loading="lazy" data-fallback="' + esc(emoji) + '">';
-  }
-
-  /* 로고를 못 불러오면 이모지로 대체 */
-  document.addEventListener('error', function (e) {
-    var t = e.target;
-    if (t && t.tagName === 'IMG' && t.closest('.card-icon')) {
-      var s = document.createElement('span');
-      s.textContent = t.getAttribute('data-fallback') || '📌';
-      t.replaceWith(s);
-    }
-  }, true);
 
   /* ===== 방맞돌 흐름도 도우미 함수 ===== */
   function hl(text, q) {
@@ -2055,445 +737,81 @@ table.bmd-flow li + li { border-top: 1px dashed rgba(0, 0, 0, 0.1); }
     if (!count) return { count: 0, html: '' };
     return {
       count: count,
-      html: '<section class="category-block"><h2 class="category-title"><span>🐹 방맞돌 업무 흐름</span><span class="cat-badge">' + count + '건</span></h2>' +
-        '<div class="bmd bmd-res">' + secs + '</div></section>'
+      html: '<div class="bmd bmd-res">' + secs + '</div>'
     };
   }
 
-  function setActiveTab(tab) {
-    currentTab = tab;
-    document.querySelectorAll('.b-tab').forEach(function (b) {
-      b.classList.toggle('active', b.getAttribute('data-tab') === tab);
-    });
-  }
-
-  /* 1. 프로필, 기분, D-Day */
-  function renderProfile() {
-    document.getElementById('avatarDisplay').textContent = state.avatar;
-    document.getElementById('moodSelect').value = state.mood;
-    document.getElementById('statusDisplay').textContent = state.statusMsg;
-    document.getElementById('starCount').textContent = state.stars;
-
-    var badge = document.getElementById('ddayBadge');
-    var text = document.getElementById('ddayText');
-    if (state.ddayDate) {
-      var target = new Date(state.ddayDate + 'T00:00:00');
-      var now = new Date();
-      var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      var diff = Math.round((target - today) / (1000 * 60 * 60 * 24));
-      var dStr = diff === 0 ? 'D-Day' : (diff > 0 ? 'D-' + diff : 'D+' + Math.abs(diff));
-      badge.textContent = dStr;
-      text.textContent = state.ddayTitle + ' (' + state.ddayDate + ')';
-    }
-  }
-
-  /* 2. 투두리스트 */
-  function renderTodos() {
-    var listEl = document.getElementById('todoList');
-    var badgeEl = document.getElementById('todoCountBadge');
-    var doneCount = state.todos.filter(function (t) { return t.done; }).length;
-    badgeEl.textContent = doneCount + '/' + state.todos.length;
-
-    if (!state.todos.length) {
-      listEl.innerHTML = '<li style="font-size:0.84rem; color:var(--muted); text-align:center; padding:12px 0;">오늘 할 일을 등록해 보세요!</li>';
-      return;
-    }
-
-    listEl.innerHTML = state.todos.map(function (t) {
-      return '<li class="todo-item' + (t.done ? ' done' : '') + '" data-id="' + esc(t.id) + '">' +
-        '<input type="checkbox" class="todo-chk" ' + (t.done ? 'checked' : '') + ' aria-label="완료 체크">' +
-        '<span class="todo-txt">' + esc(t.text) + '</span>' +
-        '<button type="button" class="todo-del" title="삭제">✕</button>' +
-        '</li>';
-    }).join('');
-  }
-
-  /* 3. 일촌평 */
-  function renderGuestbook() {
-    var gbEl = document.getElementById('gbList');
-    if (!state.guestbook.length) {
-      gbEl.innerHTML = '<div style="font-size:0.85rem; color:var(--muted);">첫 일촌평 메모를 남겨보세요!</div>';
-      return;
-    }
-    gbEl.innerHTML = state.guestbook.map(function (g) {
-      return '<div class="gb-item" data-id="' + esc(g.id) + '">' +
-        '<div><span>💌 ' + esc(g.text) + '</span><span class="gb-meta">(' + esc(g.date) + ')</span></div>' +
-        '<button type="button" class="todo-del gb-del" title="삭제">✕</button>' +
-        '</div>';
-    }).join('');
-  }
-
-  /* 4. 메인 콘텐츠 */
-  function renderMainContent() {
-    var query = document.getElementById('searchInput').value.trim().toLowerCase();
-    var area = document.getElementById('mainContentArea');
-    var meta = TAB_META[currentTab] || TAB_META.portal;
-
+  function render() {
+    var query = searchInput.value.trim().toLowerCase();
     if (!query) {
-      document.getElementById('bannerTitle').textContent = meta.title;
-      document.getElementById('bannerDesc').textContent = meta.desc;
-    }
-
-    if (!query && currentTab === 'bangmatdol') {
-      renderBangmatdolFlow(area);
+      renderBangmatdolFlow(mainArea);
       return;
     }
 
-    var filtered = state.links.filter(function (item) {
-      if (query) {
-        return (item.title && item.title.toLowerCase().indexOf(query) !== -1) ||
-               (item.desc && item.desc.toLowerCase().indexOf(query) !== -1) ||
-               (item.category && item.category.toLowerCase().indexOf(query) !== -1);
-      }
-      return item.tab === currentTab;
-    });
+    var res = bmdSearch(query);
+    var banner = '<div class="search-banner">' +
+      '<div>' +
+        '<div class="search-banner-title">🔍 "' + esc(searchInput.value.trim()) + '" 검색 결과</div>' +
+        '<div class="search-banner-desc">방맞돌 업무 흐름에서 ' + res.count + '건을 찾았습니다. 제목을 누르면 해당 탭으로 이동합니다.</div>' +
+      '</div>' +
+      '<button type="button" class="search-clear-btn" id="clearSearchBtn">검색 지우기</button>' +
+    '</div>';
 
-    var bmd = query ? bmdSearch(query) : { count: 0, html: '' };
-
-    if (query) {
-      document.getElementById('bannerTitle').textContent = '🔍 "' + query + '" 검색 결과';
-      document.getElementById('bannerDesc').textContent = '바로가기 ' + filtered.length + '개, 방맞돌 업무 흐름 ' + bmd.count + '건을 찾았습니다.';
-    }
-
-    if (!filtered.length && !bmd.count) {
-      area.innerHTML = '<div style="text-align:center; padding:48px 16px; color:var(--muted);">' +
-        '<div style="font-size:2.4rem; margin-bottom:8px;">📭</div>' +
-        '<div>' + (query ? '찾는 내용이 없어요.' : '표시할 링크가 없습니다. 우측 상단 <strong>[+ 링크 추가]</strong> 버튼으로 새 사이트를 등록해 보세요!') + '</div>' +
-        '</div>';
+    if (!res.count) {
+      mainArea.innerHTML = banner + '<div class="bmd bmd-res"><div class="bmd-empty">찾는 내용이 없어요.</div></div>';
       return;
     }
 
-    var groups = {};
-    var groupOrder = [];
-    filtered.forEach(function (item) {
-      var cat = item.category || '기타 바로가기';
-      if (!groups[cat]) {
-        groups[cat] = [];
-        groupOrder.push(cat);
-      }
-      groups[cat].push(item);
-    });
-
-    var html = '';
-    groupOrder.forEach(function (cat) {
-      var list = groups[cat];
-      html += '<section class="category-block">' +
-        '<h2 class="category-title"><span>✅ ' + esc(cat) + '</span><span class="cat-badge">' + list.length + '개</span></h2>' +
-        '<div class="cards-grid">';
-      list.forEach(function (item, idx) {
-        var pastelCls = 'pastel-' + ((idx % 4) + 1);
-        html += '<a href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer" class="site-card ' + pastelCls + '" data-id="' + esc(item.id) + '">' +
-          '<div class="card-actions">' +
-            '<button type="button" class="card-act-btn edit" data-edit="' + esc(item.id) + '" title="수정">✏️</button>' +
-            '<button type="button" class="card-act-btn del" data-del="' + esc(item.id) + '" title="삭제">🗑️</button>' +
-          '</div>' +
-          '<div class="card-icon">' + buildIcon(item) + '</div>' +
-          '<div class="card-title">' + esc(item.title) + '</div>' +
-          (item.desc ? '<div class="card-desc">' + esc(item.desc) + '</div>' : '') +
-          '</a>';
-      });
-      html += '</div></section>';
-    });
-
-    area.innerHTML = html + bmd.html;
+    mainArea.innerHTML = banner + res.html;
   }
 
-  /* 방맞돌 쪽 이동 */
   function goFlow(i) {
     if (isNaN(i) || i < 0 || i > BMD_TOTAL) return;
     currentFlowIdx = i;
-    renderMainContent();
+    render();
   }
 
-  /* ===== 이벤트 ===== */
-  var avatarDisplay = document.getElementById('avatarDisplay');
-  var avatarPicker = document.getElementById('avatarPicker');
-  avatarDisplay.addEventListener('click', function () {
-    avatarPicker.classList.toggle('open');
-  });
-  avatarPicker.addEventListener('click', function (e) {
-    var btn = e.target.closest('.avatar-opt');
-    if (!btn) return;
-    state.avatar = btn.getAttribute('data-emo');
-    avatarPicker.classList.remove('open');
-    saveState();
-    renderProfile();
-    showToast('아바타가 변경되었습니다!');
-  });
-
-  document.getElementById('moodSelect').addEventListener('change', function (e) {
-    state.mood = e.target.value;
-    saveState();
-    showToast('오늘의 기분이 저장되었습니다.');
-  });
-
-  var statusDisplay = document.getElementById('statusDisplay');
-  var statusEditWrap = document.getElementById('statusEditWrap');
-  var statusInput = document.getElementById('statusInput');
-
-  statusDisplay.addEventListener('click', function () {
-    statusInput.value = state.statusMsg;
-    statusDisplay.style.display = 'none';
-    statusEditWrap.classList.add('open');
-    statusInput.focus();
-  });
-
-  document.getElementById('statusCancelBtn').addEventListener('click', function () {
-    statusEditWrap.classList.remove('open');
-    statusDisplay.style.display = 'block';
-  });
-
-  document.getElementById('statusSaveBtn').addEventListener('click', function () {
-    var val = statusInput.value.trim();
-    if (val) {
-      state.statusMsg = val;
-      saveState();
-      renderProfile();
-      showToast('상태 메시지가 업데이트되었습니다.');
-    }
-    statusEditWrap.classList.remove('open');
-    statusDisplay.style.display = 'block';
-  });
-
-  document.getElementById('cheerBtn').addEventListener('click', function () {
-    state.stars += 1;
-    saveState();
-    renderProfile();
-    showToast('⭐ 선생님께 응원 별풍선을 보냈습니다!');
-  });
-
-  document.getElementById('resetDefaultBtn').addEventListener('click', function () {
-    state = JSON.parse(JSON.stringify(DEFAULT_STATE));
-    saveState();
-    renderProfile();
-    renderTodos();
-    renderGuestbook();
-    renderMainContent();
-    showToast('초기 기본 데이터로 복원되었습니다.');
-  });
-
-  document.getElementById('todoForm').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var inp = document.getElementById('todoInput');
-    var val = inp.value.trim();
-    if (!val) return;
-    state.todos.push({ id: 't_' + Date.now(), text: val, done: false });
-    inp.value = '';
-    saveState();
-    renderTodos();
-  });
-
-  document.getElementById('todoList').addEventListener('click', function (e) {
-    var li = e.target.closest('.todo-item');
-    if (!li) return;
-    var id = li.getAttribute('data-id');
-    if (e.target.closest('.todo-del')) {
-      state.todos = state.todos.filter(function (t) { return t.id !== id; });
-      saveState();
-      renderTodos();
-      return;
-    }
-    if (e.target.classList.contains('todo-chk') || e.target.classList.contains('todo-txt')) {
-      state.todos.forEach(function (t) {
-        if (t.id === id) t.done = !t.done;
-      });
-      saveState();
-      renderTodos();
-    }
-  });
-
-  document.getElementById('gbForm').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var inp = document.getElementById('gbInput');
-    var val = inp.value.trim();
-    if (!val) return;
-    var now = new Date();
-    var dStr = (now.getMonth() + 1) + '.' + (now.getDate() < 10 ? '0' : '') + now.getDate();
-    state.guestbook.unshift({ id: 'g_' + Date.now(), text: val, date: dStr });
-    inp.value = '';
-    saveState();
-    renderGuestbook();
-    showToast('일촌평 메모가 등록되었습니다.');
-  });
-
-  document.getElementById('gbList').addEventListener('click', function (e) {
-    var delBtn = e.target.closest('.gb-del');
-    if (!delBtn) return;
-    var item = delBtn.closest('.gb-item');
-    var id = item.getAttribute('data-id');
-    state.guestbook = state.guestbook.filter(function (g) { return g.id !== id; });
-    saveState();
-    renderGuestbook();
-  });
-
-  document.getElementById('bookmarkTabs').addEventListener('click', function (e) {
-    var btn = e.target.closest('.b-tab');
-    if (!btn) return;
-    document.getElementById('searchInput').value = '';
-    setActiveTab(btn.getAttribute('data-tab'));
-    renderMainContent();
-  });
-
-  var searchInput = document.getElementById('searchInput');
-  searchInput.addEventListener('input', function () {
-    renderMainContent();
-  });
+  /* 이벤트 리스너 */
+  searchInput.addEventListener('input', render);
   searchInput.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
       searchInput.value = '';
-      renderMainContent();
+      render();
       searchInput.blur();
     }
   });
 
-  document.getElementById('mainContentArea').addEventListener('click', function (e) {
-    /* 검색 결과에서 방맞돌 쪽으로 이동 */
+  mainArea.addEventListener('click', function (e) {
+    if (e.target.id === 'clearSearchBtn') {
+      searchInput.value = '';
+      render();
+      return;
+    }
+
     var goBtn = e.target.closest('[data-bmdgo]');
     if (goBtn) {
       searchInput.value = '';
-      setActiveTab('bangmatdol');
       goFlow(parseInt(goBtn.getAttribute('data-bmdgo'), 10));
       return;
     }
 
-    /* 방맞돌 탭·이전/다음 버튼 */
     var fBtn = e.target.closest('[data-fidx]');
     if (fBtn) {
       if (fBtn.disabled) return;
       goFlow(parseInt(fBtn.getAttribute('data-fidx'), 10));
-      return;
-    }
-
-    var editBtn = e.target.closest('[data-edit]');
-    if (editBtn) {
-      e.preventDefault();
-      e.stopPropagation();
-      openLinkModal(editBtn.getAttribute('data-edit'));
-      return;
-    }
-
-    var delBtn = e.target.closest('[data-del]');
-    if (delBtn) {
-      e.preventDefault();
-      e.stopPropagation();
-      var delId = delBtn.getAttribute('data-del');
-      state.links = state.links.filter(function (l) { return l.id !== delId; });
-      saveState();
-      renderMainContent();
-      showToast('링크가 삭제되었습니다.');
     }
   });
 
-  /* 방맞돌 탭에서 키보드 ← → 로 넘기기 (입장 후에만) */
   document.addEventListener('keydown', function (e) {
-    if (!isUnlocked()) return;
-    if (currentTab !== 'bangmatdol' || searchInput.value.trim()) return;
+    if (searchInput.value.trim()) return;
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     var tag = (e.target.tagName || '').toUpperCase();
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-    if (document.querySelector('.modal-backdrop.open')) return;
     if (e.key === 'ArrowLeft') goFlow(currentFlowIdx - 1);
     if (e.key === 'ArrowRight') goFlow(currentFlowIdx + 1);
   });
 
-  var linkModal = document.getElementById('linkModal');
-  function openLinkModal(editId) {
-    var heading = document.getElementById('modalHeading');
-    var idInp = document.getElementById('editLinkId');
-    var titleInp = document.getElementById('linkTitle');
-    var urlInp = document.getElementById('linkUrl');
-    var tabSel = document.getElementById('linkTab');
-    var catInp = document.getElementById('linkCat');
-    var emoInp = document.getElementById('linkEmoji');
-    var descInp = document.getElementById('linkDesc');
-
-    if (editId) {
-      var target = state.links.find(function (l) { return l.id === editId; });
-      if (!target) return;
-      heading.textContent = '✏️ 바로가기 링크 수정';
-      idInp.value = target.id;
-      titleInp.value = target.title || '';
-      urlInp.value = target.url || '';
-      tabSel.value = target.tab || 'portal';
-      catInp.value = target.category || '';
-      emoInp.value = target.emoji || '📌';
-      descInp.value = target.desc || '';
-    } else {
-      heading.textContent = '✨ 바로가기 링크 추가';
-      idInp.value = '';
-      titleInp.value = '';
-      urlInp.value = '';
-      tabSel.value = currentTab === 'bangmatdol' ? 'portal' : currentTab;
-      catInp.value = currentTab === 'class' ? '에듀테크 및 스마트 수업 도구' : (currentTab === 'admin' ? '오류남초 학교 공유 문서 링크' : '학교업무 및 연수 관련');
-      emoInp.value = '📌';
-      descInp.value = '';
-    }
-    linkModal.classList.add('open');
-    titleInp.focus();
-  }
-
-  document.getElementById('openAddModalBtn').addEventListener('click', function () {
-    openLinkModal(null);
-  });
-
-  document.getElementById('closeModalBtn').addEventListener('click', function () {
-    linkModal.classList.remove('open');
-  });
-
-  document.getElementById('linkForm').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var idVal = document.getElementById('editLinkId').value;
-    var newObj = {
-      id: idVal || ('lk_' + Date.now()),
-      title: document.getElementById('linkTitle').value.trim(),
-      url: document.getElementById('linkUrl').value.trim(),
-      tab: document.getElementById('linkTab').value,
-      category: document.getElementById('linkCat').value.trim() || '기타 바로가기',
-      emoji: document.getElementById('linkEmoji').value.trim() || '📌',
-      desc: document.getElementById('linkDesc').value.trim()
-    };
-
-    if (idVal) {
-      state.links = state.links.map(function (l) {
-        return l.id === idVal ? newObj : l;
-      });
-      showToast('링크 정보가 수정되었습니다!');
-    } else {
-      state.links.push(newObj);
-      setActiveTab(newObj.tab);
-      showToast('새 바로가기 링크가 추가되었습니다!');
-    }
-
-    saveState();
-    linkModal.classList.remove('open');
-    renderMainContent();
-  });
-
-  var ddayModal = document.getElementById('ddayModal');
-  document.getElementById('ddayWidget').addEventListener('click', function () {
-    document.getElementById('ddayTitleInput').value = state.ddayTitle;
-    document.getElementById('ddayDateInput').value = state.ddayDate;
-    ddayModal.classList.add('open');
-  });
-
-  document.getElementById('closeDdayModalBtn').addEventListener('click', function () {
-    ddayModal.classList.remove('open');
-  });
-
-  document.getElementById('ddayForm').addEventListener('submit', function (e) {
-    e.preventDefault();
-    state.ddayTitle = document.getElementById('ddayTitleInput').value.trim();
-    state.ddayDate = document.getElementById('ddayDateInput').value;
-    saveState();
-    renderProfile();
-    ddayModal.classList.remove('open');
-    showToast('D-Day 일정이 업데이트되었습니다!');
-  });
-
-  renderProfile();
-  renderTodos();
-  renderGuestbook();
-  renderMainContent();
+  render();
 })();
 </script>
 </body>
