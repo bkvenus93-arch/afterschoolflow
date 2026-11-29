@@ -199,10 +199,9 @@ html, body {
 /* 상단 헤더 및 검색/버튼 영역 */
 .top-header {
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
   margin-bottom: 24px;
   padding-bottom: 16px;
   border-bottom: 1px dashed var(--bmd-line);
@@ -224,17 +223,28 @@ html, body {
   word-break: keep-all;
 }
 
+.header-toolbar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
 .header-actions {
   display: flex;
   align-items: center;
   gap: 8px;
+  margin-left: auto;
   flex-wrap: wrap;
 }
 
 .search-box {
   position: relative;
-  width: 260px;
-  max-width: 100%;
+  width: 340px;
+  flex: 1 1 240px;
+  max-width: 380px;
 }
 
 .search-box input {
@@ -861,9 +871,8 @@ table.bmd-flow li + li { border-top: 1px dashed rgba(0, 0, 0, 0.1); }
 
 @media (max-width: 760px) {
   .page-wrap { padding: 18px 12px 36px; }
-  .header-actions { width: 100%; }
-  .search-box { width: 100%; flex: 1 1 100%; }
-  .header-btn { flex: 1; text-align: center; }
+  .search-box { width: 100%; flex: 1 1 100%; max-width: none; }
+  .header-actions { width: 100%; justify-content: flex-end; }
   .guide-modal { padding: 24px 16px 16px; }
   .bmd-tabs {
     flex-wrap: nowrap;
@@ -954,13 +963,15 @@ table.bmd-flow li + li { border-top: 1px dashed rgba(0, 0, 0, 0.1); }
         <h1>🐹 오류남 방맞돌 업무 흐름</h1>
         <p>방과후·맞춤형·돌봄 업무를 분류별로 정리했습니다. 메모 탭이나 ‹ › 버튼, 키보드 ← → 키로 넘겨 보세요.</p>
       </div>
-      <div class="header-actions">
+      <div class="header-toolbar">
         <div class="search-box">
           <span class="s-ico">🔍</span>
           <input type="search" id="searchInput" placeholder="방맞돌 업무·링크 빠른 검색..." aria-label="방맞돌 업무 및 링크 검색">
         </div>
-        <button type="button" id="openGuideBtn" class="header-btn guide-open-btn">❓ 이용 안내</button>
-        <button type="button" id="lockScreenBtn" class="header-btn lock-screen-btn">🔒 화면 잠금</button>
+        <div class="header-actions">
+          <button type="button" id="lockScreenBtn" class="header-btn lock-screen-btn">🔒 화면 잠금</button>
+          <button type="button" id="openGuideBtn" class="header-btn guide-open-btn">❓ 이용 안내</button>
+        </div>
       </div>
     </header>
 
