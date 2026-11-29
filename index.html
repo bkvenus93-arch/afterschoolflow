@@ -40,7 +40,7 @@ html, body {
   background-size: 24px 24px;
 }
 
-/* ================= 초기 라이언 감성 입장 화면 ================= */
+/* ================= 1. 초기 라이언 감성 입장 화면 ================= */
 #introView {
   min-height: 100vh;
   width: 100%;
@@ -70,7 +70,7 @@ html, body {
   width: 136px;
   height: 136px;
   border-radius: 50%;
-  background: #FFF8DC;
+  background: #FFFFFF;
   border: 4px solid #3C1E1E;
   box-shadow: 0 0 0 6px #FEE500;
   display: flex;
@@ -189,13 +189,14 @@ html, body {
   display: none;
 }
 
+/* ================= 2. 메인 방맞돌 업무 흐름 ================= */
 .page-wrap {
   max-width: 1120px;
   margin: 0 auto;
   padding: 28px 18px 48px;
 }
 
-/* 상단 헤더 및 검색 바 */
+/* 상단 헤더 및 검색/버튼 영역 */
 .top-header {
   display: flex;
   align-items: flex-end;
@@ -223,9 +224,16 @@ html, body {
   word-break: keep-all;
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
 .search-box {
   position: relative;
-  width: 280px;
+  width: 260px;
   max-width: 100%;
 }
 
@@ -255,6 +263,44 @@ html, body {
   transform: translateY(-50%);
   font-size: 0.95rem;
   pointer-events: none;
+}
+
+.header-btn {
+  padding: 9px 14px;
+  border: 1.5px solid var(--bmd-line);
+  border-radius: 24px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.12s, border-color 0.15s, background 0.15s, color 0.15s;
+}
+
+.header-btn:hover {
+  transform: translateY(-1px);
+}
+
+.guide-open-btn {
+  background: var(--bmd-yellow);
+  color: var(--bmd-ink);
+}
+
+.guide-open-btn:hover {
+  border-color: var(--bmd-ink);
+  background: #efe4b3;
+}
+
+.lock-screen-btn {
+  background: var(--bmd-paper);
+  color: #5e4b3c;
+  border-color: #cbbda7;
+}
+
+.lock-screen-btn:hover {
+  background: #3C1E1E;
+  color: #FEE500;
+  border-color: #3C1E1E;
 }
 
 .search-banner {
@@ -582,9 +628,243 @@ table.bmd-flow li + li { border-top: 1px dashed rgba(0, 0, 0, 0.1); }
 
 .bmd-res-sec h3 button:hover { text-decoration: underline; }
 
+/* ================= 3. 웹페이지 이용 안내 팝업창 ================= */
+.guide-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(43, 39, 35, 0.52);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 2500;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.guide-backdrop.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.guide-modal {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  background: var(--bmd-paper);
+  border: 1.5px solid var(--bmd-line);
+  border-radius: 14px;
+  padding: 28px 24px 20px;
+  box-shadow: 0 14px 36px rgba(43, 39, 35, 0.24);
+  transform: translateY(14px) scale(0.98);
+  transition: transform 0.25s ease;
+}
+
+.guide-backdrop.open .guide-modal {
+  transform: translateY(0) scale(1);
+}
+
+.guide-modal::before {
+  content: '';
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 120px;
+  height: 22px;
+  background: var(--bmd-tape);
+  transform: translateX(-50%) rotate(-1.5deg);
+}
+
+.guide-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.guide-step-badge {
+  font-family: var(--font-title);
+  font-size: 1rem;
+  font-weight: 700;
+  background: var(--bmd-lav);
+  color: var(--bmd-ink);
+  padding: 3px 11px;
+  border-radius: 999px;
+}
+
+.guide-close-btn {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--bmd-line);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--bmd-ink);
+  font-size: 1rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.guide-close-btn:hover {
+  background: var(--bmd-pink);
+  border-color: var(--bmd-ink);
+}
+
+.guide-body {
+  background: #fff;
+  border: 1.5px dashed var(--bmd-line);
+  border-radius: 10px;
+  padding: 24px 20px 20px;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.guide-body:hover {
+  border-color: var(--bmd-ink);
+}
+
+.guide-emoji {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 14px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  box-shadow: 0 2px 6px rgba(60, 50, 30, 0.1);
+}
+
+.guide-title {
+  font-family: var(--font-title);
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin: 0 0 10px;
+  color: var(--bmd-ink);
+  line-height: 1.25;
+  word-break: keep-all;
+}
+
+.guide-desc {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--bmd-ink);
+  word-break: keep-all;
+}
+
+.guide-click-hint {
+  margin-top: 14px;
+  font-size: 0.8rem;
+  color: var(--bmd-muted);
+}
+
+.guide-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 16px 0 14px;
+}
+
+.guide-dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--bmd-line);
+  cursor: pointer;
+  transition: width 0.2s, background 0.2s;
+}
+
+.guide-dot.on {
+  width: 24px;
+  background: var(--bmd-ink);
+}
+
+.guide-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.guide-nav-btn {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1.5px solid var(--bmd-line);
+  background: #fff;
+  color: var(--bmd-ink);
+  font-family: inherit;
+  font-size: 0.94rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.guide-nav-btn:hover:not(:disabled) {
+  border-color: var(--bmd-ink);
+}
+
+.guide-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.guide-nav-btn.primary {
+  background: var(--bmd-ink);
+  border-color: var(--bmd-ink);
+  color: #fff;
+}
+
+.guide-nav-btn.primary:hover {
+  background: #3f3a34;
+}
+
+.guide-footer {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--bmd-line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.guide-hide-btn {
+  border: 1px solid var(--bmd-line);
+  background: #fff;
+  color: var(--bmd-muted);
+  font-family: inherit;
+  font-size: 0.82rem;
+  padding: 5px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.guide-hide-btn:hover {
+  background: var(--bmd-blue);
+  color: var(--bmd-ink);
+  border-color: var(--bmd-ink);
+}
+
 @media (max-width: 760px) {
   .page-wrap { padding: 18px 12px 36px; }
-  .search-box { width: 100%; }
+  .header-actions { width: 100%; }
+  .search-box { width: 100%; flex: 1 1 100%; }
+  .header-btn { flex: 1; text-align: center; }
+  .guide-modal { padding: 24px 16px 16px; }
   .bmd-tabs {
     flex-wrap: nowrap;
     overflow-x: auto;
@@ -674,9 +954,13 @@ table.bmd-flow li + li { border-top: 1px dashed rgba(0, 0, 0, 0.1); }
         <h1>🐹 오류남 방맞돌 업무 흐름</h1>
         <p>방과후·맞춤형·돌봄 업무를 분류별로 정리했습니다. 메모 탭이나 ‹ › 버튼, 키보드 ← → 키로 넘겨 보세요.</p>
       </div>
-      <div class="search-box">
-        <span class="s-ico">🔍</span>
-        <input type="search" id="searchInput" placeholder="방맞돌 업무·링크 빠른 검색..." aria-label="방맞돌 업무 및 링크 검색">
+      <div class="header-actions">
+        <div class="search-box">
+          <span class="s-ico">🔍</span>
+          <input type="search" id="searchInput" placeholder="방맞돌 업무·링크 빠른 검색..." aria-label="방맞돌 업무 및 링크 검색">
+        </div>
+        <button type="button" id="openGuideBtn" class="header-btn guide-open-btn">❓ 이용 안내</button>
+        <button type="button" id="lockScreenBtn" class="header-btn lock-screen-btn">🔒 화면 잠금</button>
       </div>
     </header>
 
@@ -684,13 +968,43 @@ table.bmd-flow li + li { border-top: 1px dashed rgba(0, 0, 0, 0.1); }
   </div>
 </div>
 
+<!-- ===== 3. 웹페이지 이용 안내 팝업창 ===== -->
+<div class="guide-backdrop" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+  <div class="guide-modal">
+    <div class="guide-top">
+      <span class="guide-step-badge" id="guideStepBadge">1 / 4</span>
+      <button type="button" class="guide-close-btn" id="guideCloseBtn" aria-label="안내 팝업 닫기">✕</button>
+    </div>
+
+    <div class="guide-body" id="guideBody" title="클릭하면 다음 안내로 넘어갑니다">
+      <div class="guide-emoji" id="guideEmoji">🔗</div>
+      <h2 class="guide-title" id="guideTitle"></h2>
+      <p class="guide-desc" id="guideDesc"></p>
+      <div class="guide-click-hint" id="guideClickHint">화면을 클릭하면 다음 안내로 넘어갑니다 ›</div>
+    </div>
+
+    <div class="guide-dots" id="guideDots" aria-label="안내 단계 선택"></div>
+
+    <div class="guide-nav">
+      <button type="button" class="guide-nav-btn" id="guidePrevBtn">‹ 이전</button>
+      <button type="button" class="guide-nav-btn primary" id="guideNextBtn">다음 ›</button>
+    </div>
+
+    <div class="guide-footer">
+      <button type="button" class="guide-hide-btn" id="guideHideDayBtn">하루 동안 안 보기</button>
+      <button type="button" class="guide-hide-btn" id="guideHideWeekBtn">일주일 동안 안 보기</button>
+    </div>
+  </div>
+</div>
+
 <script>
 (function () {
   'use strict';
 
-  /* ===== 초기 비밀번호 입장 처리 ===== */
+  /* ================= 1. 입장코드 & 잠금 설정 ================= */
   var ACCESS_CODE = '2026';
   var GATE_KEY = 'oryunam_bmd_gate_ok';
+  var GUIDE_HIDE_KEY = 'oryunam_bmd_guide_hide_until';
 
   var introView = document.getElementById('introView');
   var mainView = document.getElementById('mainView');
@@ -698,14 +1012,111 @@ table.bmd-flow li + li { border-top: 1px dashed rgba(0, 0, 0, 0.1); }
   var introToast = document.getElementById('introToast');
   var introToastTimer = null;
 
-  function isUnlocked() {
-    return mainView.style.display === 'block';
+  /* ================= 2. 이용 안내 팝업 데이터 ================= */
+  var GUIDE_SLIDES = [
+    {
+      emoji: '🔗',
+      bg: '#f1dcdf',
+      title: '빠른 문서 링크 & 권한 안내',
+      desc: "첫 번째 '오류남 방맞돌' 탭에서 온교무실, 업무일정, 예산관리 등 10개의 핵심 공유 문서를 새 탭으로 바로 열 수 있습니다. 🔒 표시는 권한이 필요한 문서입니다."
+    },
+    {
+      emoji: '📋',
+      bg: '#dfe6f3',
+      title: '13개 분류별 업무 흐름 & 담당자 구분',
+      desc: '학운위, 방과후교실, 맞춤형교실, 예산·추경, 징수·지출 등 연간 업무를 시기별·담당자별(실장/실무사/업체매니저 등)로 한눈에 확인할 수 있습니다.'
+    },
+    {
+      emoji: '🔍',
+      bg: '#f5eecb',
+      title: '키워드 통합 검색 & 바로 이동',
+      desc: '상단 검색창에 업무명이나 키워드를 입력하면 모든 탭과 링크에서 일치하는 내용을 형광펜으로 찾아줍니다. 검색 결과 제목을 누르면 해당 탭으로 바로 이동합니다.'
+    },
+    {
+      emoji: '⌨️',
+      bg: '#dcebe2',
+      title: '편리한 탐색 & 화면 잠금',
+      desc: "상단 메모 탭, 우측 ‹ › 버튼, 키보드 ← → 방향키로 페이지를 빠르게 넘길 수 있습니다. 자리를 비울 때는 상단 '🔒 화면 잠금' 버튼으로 안전하게 잠그세요."
+    }
+  ];
+
+  var guideModal = document.getElementById('guideModal');
+  var guideStepBadge = document.getElementById('guideStepBadge');
+  var guideEmoji = document.getElementById('guideEmoji');
+  var guideTitle = document.getElementById('guideTitle');
+  var guideDesc = document.getElementById('guideDesc');
+  var guideClickHint = document.getElementById('guideClickHint');
+  var guideDots = document.getElementById('guideDots');
+  var guidePrevBtn = document.getElementById('guidePrevBtn');
+  var guideNextBtn = document.getElementById('guideNextBtn');
+  var guideIdx = 0;
+
+  function isGuideOpen() {
+    return guideModal.classList.contains('open');
   }
 
-  function unlock() {
-    introView.style.display = 'none';
-    mainView.style.display = 'block';
-    window.scrollTo(0, 0);
+  function isGuideHidden() {
+    try {
+      var until = parseInt(localStorage.getItem(GUIDE_HIDE_KEY), 10);
+      return !isNaN(until) && Date.now() < until;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function renderGuideSlide() {
+    var s = GUIDE_SLIDES[guideIdx];
+    var total = GUIDE_SLIDES.length;
+    var isLast = guideIdx === total - 1;
+
+    guideStepBadge.textContent = (guideIdx + 1) + ' / ' + total;
+    guideEmoji.textContent = s.emoji;
+    guideEmoji.style.background = s.bg;
+    guideTitle.textContent = s.title;
+    guideDesc.textContent = s.desc;
+    guideClickHint.textContent = isLast
+      ? '화면을 클릭하면 안내가 닫힙니다'
+      : '화면을 클릭하면 다음 안내로 넘어갑니다 ›';
+
+    guidePrevBtn.disabled = guideIdx === 0;
+    guideNextBtn.textContent = isLast ? '시작하기' : '다음 ›';
+
+    guideDots.innerHTML = GUIDE_SLIDES.map(function (_, i) {
+      return '<button type="button" class="guide-dot' + (i === guideIdx ? ' on' : '') +
+        '" data-gidx="' + i + '" aria-label="' + (i + 1) + '번째 안내 보기"></button>';
+    }).join('');
+  }
+
+  function openGuide(force) {
+    if (!force && isGuideHidden()) return;
+    guideIdx = 0;
+    renderGuideSlide();
+    guideModal.classList.add('open');
+  }
+
+  function closeGuide() {
+    guideModal.classList.remove('open');
+  }
+
+  function hideGuideFor(ms) {
+    try {
+      localStorage.setItem(GUIDE_HIDE_KEY, String(Date.now() + ms));
+    } catch (e) {}
+    closeGuide();
+  }
+
+  function nextGuideSlide() {
+    if (guideIdx < GUIDE_SLIDES.length - 1) {
+      guideIdx++;
+      renderGuideSlide();
+    } else {
+      closeGuide();
+    }
+  }
+
+  /* 입장 및 잠금 처리 */
+  function isUnlocked() {
+    return mainView.style.display === 'block';
   }
 
   function showIntroToast(msg) {
@@ -717,6 +1128,28 @@ table.bmd-flow li + li { border-top: 1px dashed rgba(0, 0, 0, 0.1); }
     }, 2200);
   }
 
+  function unlock(showGuideAfter) {
+    introView.style.display = 'none';
+    mainView.style.display = 'block';
+    window.scrollTo(0, 0);
+    if (showGuideAfter) {
+      setTimeout(function () {
+        openGuide(false);
+      }, 120);
+    }
+  }
+
+  function lockScreen() {
+    try { sessionStorage.removeItem(GATE_KEY); } catch (e) {}
+    closeGuide();
+    accessInput.value = '';
+    mainView.style.display = 'none';
+    introView.style.display = 'flex';
+    window.scrollTo(0, 0);
+    accessInput.focus();
+    showIntroToast('🔒 화면이 잠겼습니다.');
+  }
+
   function tryEnter() {
     var val = accessInput.value.trim();
     if (!val) {
@@ -726,7 +1159,7 @@ table.bmd-flow li + li { border-top: 1px dashed rgba(0, 0, 0, 0.1); }
     }
     if (val === ACCESS_CODE) {
       try { sessionStorage.setItem(GATE_KEY, '1'); } catch (e) {}
-      unlock();
+      unlock(true);
     } else {
       showIntroToast('입장코드가 일치하지 않아요 🙅');
       accessInput.value = '';
@@ -739,12 +1172,44 @@ table.bmd-flow li + li { border-top: 1px dashed rgba(0, 0, 0, 0.1); }
     if (e.key === 'Enter') tryEnter();
   });
 
+  document.getElementById('openGuideBtn').addEventListener('click', function () {
+    openGuide(true);
+  });
+
+  document.getElementById('lockScreenBtn').addEventListener('click', lockScreen);
+
+  document.getElementById('guideCloseBtn').addEventListener('click', closeGuide);
+  document.getElementById('guideBody').addEventListener('click', nextGuideSlide);
+  guidePrevBtn.addEventListener('click', function () {
+    if (guideIdx > 0) {
+      guideIdx--;
+      renderGuideSlide();
+    }
+  });
+  guideNextBtn.addEventListener('click', nextGuideSlide);
+  guideDots.addEventListener('click', function (e) {
+    var dot = e.target.closest('[data-gidx]');
+    if (!dot) return;
+    guideIdx = parseInt(dot.getAttribute('data-gidx'), 10);
+    renderGuideSlide();
+  });
+  document.getElementById('guideHideDayBtn').addEventListener('click', function () {
+    hideGuideFor(24 * 60 * 60 * 1000);
+  });
+  document.getElementById('guideHideWeekBtn').addEventListener('click', function () {
+    hideGuideFor(7 * 24 * 60 * 60 * 1000);
+  });
+  guideModal.addEventListener('click', function (e) {
+    if (e.target === guideModal) closeGuide();
+  });
+
+  /* 같은 탭에서 이미 입장했다면 바로 열기 */
   try {
-    if (sessionStorage.getItem(GATE_KEY) === '1') unlock();
+    if (sessionStorage.getItem(GATE_KEY) === '1') unlock(false);
   } catch (e) {}
   if (!isUnlocked()) accessInput.focus();
 
-  /* ===== 방맞돌 업무 흐름 데이터 ===== */
+  /* ================= 3. 방맞돌 업무 흐름 데이터 ================= */
   var BMD_LINKS = [
     { name: '온교무실_방맞돌', lock: false, url: 'https://docs.google.com/spreadsheets/d/1_G-Xz1fND9J5U3RjwRoXEbJmF9EEEbjF7sW2bUQVtq0/edit?gid=141028377#gid=141028377' },
     { name: '업무일정_방맞돌', lock: false, url: 'https://docs.google.com/spreadsheets/d/1NyZb-hoD-M3yOovtkqDesp_DEUHA5V396MTUoB9KJPc/edit?gid=1788763132#gid=1788763132' },
@@ -1050,6 +1515,10 @@ table.bmd-flow li + li { border-top: 1px dashed rgba(0, 0, 0, 0.1); }
   });
 
   document.addEventListener('keydown', function (e) {
+    if (isGuideOpen()) {
+      if (e.key === 'Escape') closeGuide();
+      return;
+    }
     if (!isUnlocked()) return;
     if (searchInput.value.trim()) return;
     if (e.altKey || e.ctrlKey || e.metaKey) return;
